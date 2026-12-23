@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lyra — Bíblia em áudio</title>
+<meta name="description" content="Leia e ouça a Bíblia palavra por palavra, com as vozes do Faber e da Beatriz.">
+<meta name="theme-color" content="#0a1f44">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1f44'/%3E%3Cpath d='M32 18c-5-4-12-5-18-3v30c6-2 13-1 18 3 5-4 12-5 18-3V15c-6-2-13-1-18 3z' fill='none' stroke='%23d9b45b' stroke-width='3'/%3E%3Cpath d='M32 18v30' stroke='%23d9b45b' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="deepblue">
+<div id="loading" class="loading"><div class="logo-big" aria-hidden="true"></div><h1>Lyra</h1><p>Bíblia em áudio</p><span>abrindo o livro…</span></div>
+
+<!-- Tela inicial (só mobile) -->
+<section id="home" class="home" hidden>
+  <div class="home-inner">
+    <div class="logo-big" aria-hidden="true"></div>
+    <h1>Lyra</h1><p class="home-sub">Bíblia em áudio</p>
+    <button class="home-card primary" data-go="read"><strong id="homeContinue">Continuar leitura</strong><span id="homeContinueSub">Gênesis 1</span></button>
+    <button class="home-card" data-go="books"><strong>Livros e capítulos</strong><span>66 livros, do Gênesis ao Apocalipse</span></button>
+    <button class="home-card" data-go="search"><strong>Buscar</strong><span>Por texto ou referência, mesmo com erro de digitação</span></button>
+    <button class="home-card" data-go="marks"><strong>Marcações</strong><span>Trechos marcados, observações e âncoras</span></button>
+    <div class="home-card voice-card">
+      <strong>Ouvir sem internet</strong>
+      <span id="voiceHomeText">Com internet, você ouve a narração pronta, palavra por palavra no instante exato. No navegador, a voz completa para ouvir sem internet ainda não está disponível; sem internet, a leitura usa a voz do aparelho.</span>
+      <div class="voice-choice" role="group" aria-label="Escolher voz">
+        <button data-voice="faber" class="voice-btn">Faber · voz masculina</button>
+        <button data-voice="beatriz" class="voice-btn">Beatriz · voz feminina</button>
+      </div>
+    </div>
+    <button class="home-card" data-go="settings"><strong>Temas e ajustes</strong><span>Tema, tamanho da letra e voz</span></button>
+    <button class="home-card" data-go="help"><strong>Como usar</strong><span>Um passeio rápido pelas funções</span></button>
+    <p class="home-foot">Texto: Bíblia Livre · Vozes geradas para este projeto</p>
+  </div>
+</section>
+
+<div id="app" class="app" hidden>
+  <aside class="sidebar" aria-label="Navegação">
+    <header class="brand"><div class="logo" aria-hidden="true"></div><div><strong>Lyra</strong><span>Bíblia em áudio</span></div></header>
+    <div class="side-search"><input id="sideSearch" type="search" placeholder="Buscar texto ou referência…" aria-label="Buscar"><kbd>/</kbd></div>
+    <nav class="side-nav">
+      <button data-panel="books" class="active">Livros</button>
+      <button data-panel="search">Busca</button>
+      <button data-panel="marks">Marcações</button>
+      <button data-panel="settings">Ajustes</button>
+    </nav>
+    <div class="side-body">
+      <section data-pane="books"><div id="bookList" class="book-list"></div><div id="chapterGrid" class="chapter-grid" hidden></div></section>
+      <section data-pane="search" hidden><div id="searchResults" class="results"><p class="hint">Digite uma palavra, uma frase ou uma referência como “Salmos 23”. Erros de digitação são tolerados.</p></div></section>
+      <section data-pane="marks" hidden><div id="marksList" class="results"></div></section>
+      <section data-pane="settings" hidden><div id="settingsPane"></div></section>
+    </div>
+    <footer class="side-foot"><span id="voiceSignal">voz do aparelho</span><button id="helpBtn" class="linklike">Como usar</button></footer>
+  </aside>
+
+  <main class="stage">
+    <header class="mobile-top">
+      <button id="homeBtn" aria-label="Início">⌂</button>
+      <div><strong>Lyra</strong><span>Bíblia em áudio</span></div>
+      <button id="mobileSearchBtn" aria-label="Buscar">⌕</button>
+    </header>
+    <div class="book-wrap" id="bookWrap">
+      <div class="book" id="book">
+        <div class="page" id="page">
+          <div class="page-head"><span id="pageRef"></span><span id="pageSignal"></span></div>
+          <div class="page-text" id="pageText" aria-label="Texto da Bíblia"></div>
+          <div class="page-foot"><span id="pageNum"></span></div>
+        </div>
+        <div class="page-flip" id="pageFlip" hidden></div>
+      </div>
+      <button class="edge prev" id="prevBtn" aria-label="Página anterior">‹</button>
+      <button class="edge next" id="nextBtn" aria-label="Próxima página">›</button>
+    </div>
+    <div class="player">
+      <div class="timeline"><input id="timeline" type="range" min="0" max="1000" value="0" aria-label="Linha do tempo"><span id="timeLabel">0:00</span></div>
+      <div class="controls">
+        <button id="back15" title="Voltar 15 segundos">−15s</button>
+        <button id="playBtn" class="play" aria-label="Ouvir">▶</button>
+        <button id="fwd15" title="Avançar 15 segundos">+15s</button>
+        <button id="markBtn" title="Marcar trecho arrastando sobre as palavras">Marcar</button>
+        <select id="speed" aria-label="Velocidade"><option value="0.75">0,75×</option><option value="1" selected>1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option><option value="2">2×</option></select>
+        <span id="playerRef" class="player-ref"></span>
+      </div>
+      <p id="status" class="status" role="status"></p>
+    </div>
+    <nav class="bottom-nav" aria-label="Navegação">
+      <button data-go="home">Início</button><button data-go="read" class="active">Ler</button><button data-go="books">Livros</button><button data-go="search">Busca</button><button data-go="marks">Marcações</button>
+    </nav>
+  </main>
+</div>
+
+<!-- Painel deslizante (mobile) -->
+<div id="sheetBackdrop" class="backdrop" hidden></div>
+<section id="sheet" class="sheet" hidden aria-label="Painel">
+  <header><strong id="sheetTitle"></strong><button id="sheetClose" aria-label="Fechar">✕</button></header>
+  <div id="sheetBody" class="sheet-body"></div>
+</section>
+
+<!-- Boas-vindas / tutorial -->
+<div id="welcomeBackdrop" class="backdrop" hidden></div>
+<section id="welcome" class="welcome" hidden aria-label="Boas-vindas">
+  <div class="logo-big" aria-hidden="true"></div>
+  <h2 id="welcomeTitle">Bem-vindo ao Lyra</h2>
+  <p id="welcomeText"></p>
+  <div id="welcomeVoice" class="voice-choice" hidden>
+    <button data-voice="faber" class="voice-btn">Faber · voz masculina · 67,4 MB no app</button>
+    <button data-voice="beatriz" class="voice-btn">Beatriz · voz feminina · 98,7 MB no app</button>
+    <p class="hint">No navegador, baixar a voz completa ainda não está disponível. Com internet você ouve a narração pronta; sem internet, a voz do aparelho.</p>
+  </div>
+  <div class="welcome-dots" id="welcomeDots"></div>
+  <div class="welcome-actions"><button id="welcomeSkip" class="ghost">Pular</button><button id="welcomeNext" class="primary-btn">Continuar</button></div>
+</section>
+
+<!-- Menu do trecho marcado -->
+<section id="markMenu" class="mark-menu" hidden>
+  <div class="mark-colors" id="markColors"></div>
+  <input id="noteInput" placeholder="Observação (opcional)">
+  <input id="anchorInput" placeholder="Nome da âncora (opcional)">
+  <div class="mark-actions"><button id="markSave" class="primary-btn">Salvar marcação</button><button id="markCopy" class="ghost">Copiar</button><button id="markShare" class="ghost">Compartilhar</button><button id="markCancel" class="ghost">Cancelar</button></div>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>
