@@ -1,17 +1,23 @@
 {
-  "versao": 2,
-  "fontePrincipal": "tigris",
+  "versao": 3,
+  "fontePrincipal": "github-releases",
   "principalBaseUrl": null,
   "r2BaseUrl": null,
   "releasesBaseUrl": "https://github.com/lyrastd/lyra-biblia-em-audio/releases/download",
   "vozesDisponiveis": [
     "faber"
   ],
-  "contador": {
-    "url": null,
-    "tetoMensal": 100000,
-    "limiarPercentual": 80,
-    "leiturasPorCapitulo": 5
+  "atualizadoEm": "2026-12-23T02:50:48Z",
+  "modelosDisponiveis": [
+    "beatriz",
+    "faber"
+  ],
+  "modeloTamanhosBytes": {
+    "faber": 67354137,
+    "beatriz": 98678591
   },
-  "atualizadoEm": "2026-12-23T00:24:41Z"
+  "modeloSha256": {
+    "faber": "9f0e30cbf1dc062e337529a385a01e36a8f958b21663ea653f5cc5d6768b3010",
+    "beatriz": "82571bb9dfa953409a255220abd3f8fd8068e79bb61ece2c4c23b67fc11b33d2"
+  }
 }
