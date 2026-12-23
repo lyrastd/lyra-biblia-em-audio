@@ -1,5 +1,5 @@
 {
-  "versao": 3,
+  "versao": 4,
   "fontePrincipal": "github-releases",
   "principalBaseUrl": null,
   "r2BaseUrl": null,
@@ -7,7 +7,7 @@
   "vozesDisponiveis": [
     "faber"
   ],
-  "atualizadoEm": "2026-12-23T02:50:48Z",
+  "atualizadoEm": "2026-12-23T03:12:38Z",
   "modelosDisponiveis": [
     "beatriz",
     "faber"
@@ -19,5 +19,9 @@
   "modeloSha256": {
     "faber": "9f0e30cbf1dc062e337529a385a01e36a8f958b21663ea653f5cc5d6768b3010",
     "beatriz": "82571bb9dfa953409a255220abd3f8fd8068e79bb61ece2c4c23b67fc11b33d2"
+  },
+  "partesReleases": {
+    "manifesto": "manifesto-partes.json",
+    "tamanhoMaximoBytes": 8388608
   }
 }
