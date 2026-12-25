@@ -1,13 +1,14 @@
 {
-  "versao": 4,
+  "versao": 5,
   "fontePrincipal": "github-releases",
   "principalBaseUrl": null,
   "r2BaseUrl": null,
   "releasesBaseUrl": "https://github.com/lyrastd/lyra-biblia-em-audio/releases/download",
   "vozesDisponiveis": [
+    "beatriz",
     "faber"
   ],
-  "atualizadoEm": "2026-12-23T03:12:38Z",
+  "atualizadoEm": "2026-12-25T09:31:38Z",
   "modelosDisponiveis": [
     "beatriz",
     "faber"
